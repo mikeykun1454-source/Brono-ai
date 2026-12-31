@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BORNO AI</string>
+    <string name="ime_name">BORNO AI Keyboard</string>
+    <string name="subtype_banglish">Banglish / বাংলা (Hybrid AI)</string>
+    <string name="subtype_en">English (US)</string>
+</resources>

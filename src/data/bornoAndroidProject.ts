@@ -40,13 +40,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -f "settings.gradle.kts" ]; then
+          if [ -f "android-project/settings.gradle.kts" ]; then
+            echo "PROJECT_DIR=android-project" >> "$GITHUB_ENV"
+            echo "Found Gradle project in android-project/."
+          elif [ -f "settings.gradle.kts" ]; then
             echo "PROJECT_DIR=." >> "$GITHUB_ENV"
             echo "Found Gradle project at repository root."
           else
             ZIP=$(ls -1 *.zip 2>/dev/null | head -n 1 || true)
             if [ -z "$ZIP" ]; then
-              echo "Error: Neither settings.gradle.kts nor any *.zip archive found at repo root."
+              echo "Error: Neither android-project/settings.gradle.kts, settings.gradle.kts, nor any *.zip archive found."
               exit 1
             fi
             echo "Unzipping $ZIP into build_src..."
@@ -146,12 +149,6 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"
-
-        javaCompileOptions {
-            annotationProcessorOptions {
-                arguments["room.schemaLocation"] = "$projectDir/schemas"
-            }
-        }
     }
 
     buildTypes {
@@ -1850,7 +1847,8 @@ class BornoBridge(
     private val context: Context,
     private val repo: DataStoreRepository,
     private val scope: CoroutineScope,
-    private val onRequestMic: () -> Unit
+    private val onRequestMic: () -> Unit,
+    private val onOpenPicker: () -> Unit
 ) {
     @JavascriptInterface
     fun syncPreferences(json: String) {
@@ -1897,8 +1895,7 @@ class BornoBridge(
 
     @JavascriptInterface
     fun openInputMethodPicker() {
-        val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.showInputMethodPicker()
+        onOpenPicker()
     }
 
     @JavascriptInterface
@@ -1915,8 +1912,10 @@ class BornoBridge(
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.inputmethod.InputMethodManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -1961,7 +1960,13 @@ class SettingsActivity : AppCompatActivity() {
                     context = applicationContext,
                     repo = DataStoreRepository(applicationContext),
                     scope = scope,
-                    onRequestMic = { runOnUiThread { requestMicIfNeeded() } }
+                    onRequestMic = { runOnUiThread { requestMicIfNeeded() } },
+                    onOpenPicker = {
+                        runOnUiThread {
+                            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                            imm.showInputMethodPicker()
+                        }
+                    }
                 ),
                 "BornoBridge"
             )
