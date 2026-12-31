@@ -102,8 +102,8 @@ class KeyboardView(
             symbolMode -> listOf(
                 listOf("1","2","3","4","5","6","7","8","9","0").map { Triple(it, it, 1f) },
                 listOf("@","#","৳","%","&","-","+","(",")","/").map { Triple(it, it, 1f) },
-                listOf(Triple("?","?",1f), Triple("!","!",1f), Triple("।","।",1f), Triple(":",":",1f), Triple(";",";",1f), Triple("'","'",1f), Triple(""",""",1f), Triple("⌫","BACKSPACE",1.4f)),
-                listOf(Triple("ABC","MODE_ALPHA",1.5f), Triple(", ",",",1f), Triple("Space","SPACE",3.8f), Triple(".",".",1f), Triple("↵","ENTER",1.5f))
+                listOf(Triple("?","?",1f), Triple("!","!",1f), Triple("।","।",1f), Triple(":",":",1f), Triple(";",";",1f), Triple("'","'",1f), Triple("\"","\"",1f), Triple("⌫","BACKSPACE",1.4f)),
+                listOf(Triple("ABC","MODE_ALPHA",1.5f), Triple(",",",",1f), Triple("Space","SPACE",3.8f), Triple(".",".",1f), Triple("↵","ENTER",1.5f))
             )
             else -> buildAlphaRows()
         }

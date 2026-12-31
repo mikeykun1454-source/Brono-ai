@@ -1211,12 +1211,13 @@ import android.content.ClipboardManager
 import android.content.Context
 
 class ClipboardHelper(context: Context) {
-    private val manager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    private val appContext = context.applicationContext
+    private val manager = appContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
 
     fun readLatest(): String? {
         val clip = manager.primaryClip ?: return null
         if (clip.itemCount == 0) return null
-        return clip.getItemAt(0).coerceToText(null)?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+        return clip.getItemAt(0).coerceToText(appContext)?.toString()?.trim()?.takeIf { it.isNotEmpty() }
     }
 
     fun copy(text: String, label: String = "BORNO AI") {
@@ -1550,8 +1551,8 @@ class KeyboardView(
             symbolMode -> listOf(
                 listOf("1","2","3","4","5","6","7","8","9","0").map { Triple(it, it, 1f) },
                 listOf("@","#","৳","%","&","-","+","(",")","/").map { Triple(it, it, 1f) },
-                listOf(Triple("?","?",1f), Triple("!","!",1f), Triple("।","।",1f), Triple(":",":",1f), Triple(";",";",1f), Triple("'","'",1f), Triple("\"","\"",1f), Triple("⌫","BACKSPACE",1.4f)),
-                listOf(Triple("ABC","MODE_ALPHA",1.5f), Triple(", ",",",1f), Triple("Space","SPACE",3.8f), Triple(".",".",1f), Triple("↵","ENTER",1.5f))
+                listOf(Triple("?","?",1f), Triple("!","!",1f), Triple("।","।",1f), Triple(":",":",1f), Triple(";",";",1f), Triple("'","'",1f), Triple("\\"","\\"",1f), Triple("⌫","BACKSPACE",1.4f)),
+                listOf(Triple("ABC","MODE_ALPHA",1.5f), Triple(",",",",1f), Triple("Space","SPACE",3.8f), Triple(".",".",1f), Triple("↵","ENTER",1.5f))
             )
             else -> buildAlphaRows()
         }
