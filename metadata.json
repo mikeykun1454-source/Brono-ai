@@ -1,0 +1,6 @@
+{
+  "name": "KEYNOVA",
+  "description": "BORNO AI — Write Naturally. Type Intelligently. Advanced English/Banglish-to-Bangla Android keyboard with hybrid phonetic + contextual Gemini AI, Gboard-level deep customization, personal learning, privacy shield, and complete native Kotlin InputMethodService Android Studio project export.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
